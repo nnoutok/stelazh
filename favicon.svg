@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Дім плюс+</title>
+  <rect width="64" height="64" rx="14" fill="#00219f"/>
+  <path fill="#fff" fill-rule="evenodd" d="M7 44h3c5-4 7-14 8-27h21v27h4v12h-7v-5H14v5H7zm14 0h11V24h-8c-1 9-1 15-3 20z"/>
+  <path fill="#ffcd00" d="M49 10h5v6h6v5h-6v6h-5v-6h-6v-5h6z"/>
+</svg>

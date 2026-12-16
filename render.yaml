@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: landing-3372dfb406
+    runtime: node
+    plan: free
+    buildCommand: node --test orders.test.mjs
+    startCommand: node server.mjs
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "24"
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
