@@ -34,7 +34,7 @@ function campaignTags(input) {
   return result;
 }
 
-// One server serves one product. Prices and product details always come from product.json.
+// One server serves one product. Only server configuration determines the price.
 function orderLines(item, data) {
   const name = typeof data?.name === "string" ? data.name.trim() : "";
   const { phone, quantity, variant, extra } = data || {};

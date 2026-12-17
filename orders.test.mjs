@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { createAppServer } from './server.mjs';
 
 const env = {
@@ -35,6 +36,36 @@ async function fixture(t, overrides = {}, accepted = true, settings = env) {
     });
   return { messages, requests, get, post };
 }
+
+const priced = JSON.parse(readFileSync(new URL('./product.json', import.meta.url))).price != null;
+test('Ціни Render у пропозиції, формі та заявці', { skip: !priced }, async t => {
+  const { get, post, messages } = await fixture(t, {}, true,
+    { ...env, PRODUCT_PRICE: '1190', PRODUCT_OLD_PRICE: '1690' });
+  const html = (await (await get('/')).text()).replace(/\s/g, '');
+  assert.equal(html.split('<strong>1190₴</strong><del>1690₴</del>').length - 1, 2);
+  assert.match(html, /data-price="1190"data-pair/);
+  assert.match(html, /id="total">1190₴/);
+  if (html.includes('id="dock"')) assert.match(html, /id="dock"hidden><strong>1190₴/);
+  assert.ok((await post({ price: 1 })).ok);
+  assert.match(messages[0].text.replace(/\s/g, ''), /Разом—2380грн/);
+});
+
+test('Стара ціна з конфігурації та вимкнення акції', { skip: !priced }, async t => {
+  for (const value of ['', '0', '2499', '2000']) {
+    const { get } = await fixture(t, { old_price: 3000 }, true, { PRODUCT_OLD_PRICE: value });
+    const html = (await (await get('/index.html')).text()).replace(/\s/g, '');
+    assert.match(html, /data-price="2499"/);
+    assert.equal(html.includes('<del>3000₴</del>'), value === '');
+    if (value) assert.doesNotMatch(html, /<del>/);
+  }
+});
+
+test('Сервер відхиляє некоректні ціни', () => {
+  for (const value of ['0', '-1', '1.5', '1000000001', 'abc'])
+    assert.throws(() => createAppServer({ product: base, env: { PRODUCT_PRICE: value } }), /PRODUCT_PRICE/);
+  assert.throws(() => createAppServer({ product: { ...base, pair_off: 500 },
+    env: { PRODUCT_PRICE: '400' } }), /pair_off/);
+});
 
 test('Повтор тієї самої заявки передає одне повідомлення з даними магазину', async t => {
   const { post, messages } = await fixture(t);

@@ -62,14 +62,44 @@ function sendJson(response, status, data, { close = false } = {}) {
 
 
 // Serve only the generated HTML and content-hashed media. Config and source stay private.
-function createStaticResponder(env, active) {
+function configuredProduct(product, env) {
+  function amount(key, fallback) {
+    const raw = env[key]?.trim();
+    if (!raw) return fallback;
+    if (key === "PRODUCT_OLD_PRICE" && raw === "0") return null;
+    if (!/^[1-9]\d*$/.test(raw) || Number(raw) > 1e9)
+      throw new Error(key + " must be a whole UAH amount from 1 to 1000000000");
+    return Number(raw);
+  }
+  const price = amount("PRODUCT_PRICE", product.price);
+  const old = amount("PRODUCT_OLD_PRICE", product.old_price);
+  if (product.price == null && (price != null || old != null))
+    throw new Error("Generate the page with a price before setting PRODUCT_PRICE");
+  if (product.pair_off > price) throw new Error("PRODUCT_PRICE is below pair_off");
+  return { ...product, price, old_price: old > price ? old : null };
+}
+
+function renderPrices(html, { price, old_price }) {
+  if (price == null) return html;
+  const money = value => value.toLocaleString("uk-UA") + "\u00a0₴";
+  const unit = money(price);
+  const previous = old_price ? "<del>" + money(old_price) + "</del>" : "";
+  return html
+    .replace(/<div class="price"><strong>[^<]*<\/strong>(?:<del>[^<]*<\/del>)?<\/div>/g,
+      '<div class="price"><strong>' + unit + '</strong>' + previous + '</div>')
+    .replace(/(<form id="order-form"[^>]*data-price=")\d+"/, (_, prefix) => prefix + price + '"')
+    .replace(/(<strong id="total">|<aside id="dock" hidden><strong>)[^<]*/g,
+      (_, prefix) => prefix + unit);
+}
+
+function createStaticResponder(env, active, product) {
   const assetsPath = path.join(path.dirname(PAGE_PATH), "media");
   let inventory;
   const cache = new Map();
   const types = { ".html": "text/html; charset=utf-8", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".webp": "image/webp",
     ".jpg": "image/jpeg", ".png": "image/png", ".avif": "image/avif",
     ".gif": "image/gif", ".mp4": "video/mp4", ".webm": "video/webm" };
-  let page = readFileSync(PAGE_PATH, "utf8");
+  let page = renderPrices(readFileSync(PAGE_PATH, "utf8"), product);
   const marker = 'data-order-endpoint=""';
   if (!page.includes(marker)) throw new Error("Expected the local order form in index.html");
   if (active) {
@@ -152,7 +182,8 @@ function createStaticResponder(env, active) {
 export function createAppServer({ env = process.env, send = fetch,
     product = JSON.parse(readFileSync(new URL("./product.json", import.meta.url), "utf8")) } = {}) {
   const config = settings(env);
-  const serveStatic = createStaticResponder(env, Boolean(config));
+  product = configuredProduct(product, env);
+  const serveStatic = createStaticResponder(env, Boolean(config), product);
   const siteLink = createSiteLink(env, config, product);
   const accept = orderHandler(product, config, send, { ...env, siteLink });
   let requestWindow = { started: 0, count: 0 };

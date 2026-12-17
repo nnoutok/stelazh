@@ -15,3 +15,8 @@ services:
         sync: false
       - key: TELEGRAM_CHAT_ID
         sync: false
+
+      - key: PRODUCT_PRICE
+        sync: false
+      - key: PRODUCT_OLD_PRICE
+        sync: false
