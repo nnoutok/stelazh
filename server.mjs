@@ -84,7 +84,9 @@ function renderPrices(html, { price, old_price }) {
   const money = value => value.toLocaleString("uk-UA") + "\u00a0₴";
   const unit = money(price);
   const previous = old_price ? "<del>" + money(old_price) + "</del>" : "";
+  const saving = old_price ? "Вигода " + money(old_price - price) : "";
   return html
+    .replace(/<span data-economy>[^<]*<\/span>/g, '<span data-economy>' + saving + '</span>')
     .replace(/<div class="price"><strong>[^<]*<\/strong>(?:<del>[^<]*<\/del>)?<\/div>/g,
       '<div class="price"><strong>' + unit + '</strong>' + previous + '</div>')
     .replace(/(<form id="order-form"[^>]*data-price=")\d+"/, (_, prefix) => prefix + price + '"')

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="6 полиць по 175 кг • 200 × 90 × 40 см">
+<meta name="description" content="Металевий стелаж Gordon">
 <meta property="og:site_name" content="Дім плюс+">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Дім плюс+ | Металевий стелаж Gordon">
-<meta property="og:description" content="6 полиць по 175 кг • 200 × 90 × 40 см">
+<meta property="og:description" content="Металевий стелаж Gordon">
 <meta name="robots" content="index, follow">
 <title>Дім плюс+ | Металевий стелаж Gordon</title>
 <link rel="preload" as="image" fetchpriority="high" href="media/dd4f41f0822c73d3.webp" imagesrcset="media/394c88a28dd5ae04.webp 480w, media/dd4f41f0822c73d3.webp 640w" imagesizes="(min-width: 1120px) 536px, (min-width: 860px) calc(50vw - 24px), (min-width: 490px) 490px, 100vw">
@@ -212,6 +212,137 @@ small { color:var(--muted); text-align:center }
   #dock { border-radius:var(--curve) var(--curve) 0 0 }
 }
 @media (prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth } }
+h1 em { display:inline-block; background:var(--accent); color:var(--on-accent); padding:.05em .23em .09em; border-radius:.14em; transform:skew(-7deg); font-style:normal; margin-left:.05em }
+.reviews { padding:36px 5%; text-align:center; background:var(--tint) }
+.reviews>div { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); gap:16px; margin-top:20px }
+.reviews figure { border-radius:16px; background:var(--paper); padding:16px }
+.reviews img { height:auto; border-radius:10px }
+.reviews blockquote { border:0; padding:14px 0 0 }
+.reviews cite { font-weight:700; font-style:normal }
+/* Offer and product guide */
+.home { --accent:#ffcb37; --ink:#152542; --tint:#f5f1e9; --outside:#e9e7e1; --paper:#fffefa }
+main { box-shadow:0 0 50px #192a4310 }
+.shop-bar:has(nav) { justify-content:space-between; padding:8px 5%; flex-wrap:wrap; gap:2px 12px }
+.shop-bar:has(nav) svg { width:clamp(104px,26vw,160px) }
+.shop-bar nav { display:flex; flex-wrap:wrap; gap:0 clamp(12px,3vw,34px); font-weight:600; font-size:clamp(.76rem,3vw,.98rem) }
+.shop-bar nav a { padding:6px 0 }
+.shop-bar nav a:last-child { color:#ffda64 }
+#hero { background:var(--tint); text-align:center; padding-bottom:20px }
+.headline { padding:17px 12px 15px }
+.headline .label { justify-content:center; margin-bottom:5px; font-size:.68rem; letter-spacing:.14em }
+.headline .label:after { content:""; width:26px; height:2px; background:currentColor }
+#hero h1 { font-size:clamp(1.36rem,6.5vw,2rem); font-weight:var(--weight) }
+.offer { display:grid; min-width:0 }
+#hero .lead { order:0; margin:0; padding:12px 5% 0; color:var(--ink); font-weight:550 }
+.gallery { display:block; max-height:none; background:white }
+.gallery [data-main] { background:white; max-height:none }
+.thumbs { display:flex; justify-content:safe center; padding:10px; gap:9px; flex-direction:row; background:var(--tint) }
+.thumbs button { padding:2px; border-radius:10px; background:white; width:53px; border:2px solid transparent }
+.thumbs img { border-radius:6px }
+.thumbs button[aria-pressed=true] { border-color:var(--accent); box-shadow:0 1px 6px #14244244 }
+.facts { display:flex; order:-1; justify-content:center; flex-wrap:wrap; background:var(--ink); color:white; padding:15px 0 }
+.facts div { flex:1 1 23%; min-width:76px; padding:0 4px; display:grid; justify-items:center; align-content:start; gap:2px }
+.facts div+div { border-left:1px solid #ffffff40 }
+.facts strong { font-size:clamp(.92rem,4vw,1.13rem); line-height:1.25 }
+.facts span { font-size:.79rem; line-height:1.2; color:#f5f6fa }
+.facts svg,.button svg { width:24px; height:24px; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round; fill:none; flex:none }
+.facts svg { color:#ffd35d; margin-bottom:3px }
+.purchase { background:var(--paper); margin:14px 4% 0; padding:14px 16px 18px; border-radius:18px; box-shadow:0 6px 22px #49331f12; border:1px solid var(--line); display:grid; gap:11px }
+.amounts { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px 14px }
+.amounts:empty,[data-economy]:empty { display:none }
+#hero .price { margin:0; align-items:center; justify-content:center; gap:4px 12px }
+#hero .price strong { font-size:clamp(1.9rem,8vw,2.4rem); font-weight:820 }
+#hero .price del { order:-1; font-size:1rem }
+[data-economy] { font-weight:750; color:#ab3017; background:#fff0e6; padding:5px 9px; border-radius:8px; font-size:.83rem }
+.note { font-size:.87rem }
+.button { justify-content:center; flex-direction:row-reverse; font-weight:760; text-align:center; font-size:1.07rem; gap:10px; box-shadow:0 4px 0 #121b2b30; transition:transform .16s }
+.home .button { background:linear-gradient(#ffda5e,#ffc530); box-shadow:0 4px 0 #d99610,0 7px 16px #d18f0a26 }
+.button:active { transform:translateY(2px) }
+#hero .button { margin:0 }
+#order button[type=submit] { flex-direction:row }
+.story { border:0 }
+.story .label { color:var(--ink); font-size:.75rem }
+.story .label:before { width:28px; height:4px; background:var(--accent) }
+.story p { line-height:1.6 }
+.feature { padding:14px; border:1px solid var(--line); background:var(--paper); border-radius:14px }
+.feature:not(:has(img)):before { content:"✓"; font-weight:800; background:var(--ink); color:white; width:25px; height:25px; text-align:center; border-radius:50%; flex:none }
+dl { background:var(--paper); border:1px solid var(--line); border-radius:14px; overflow:hidden }
+dl>div { padding:11px 14px; grid-template-columns:1.2fr 1fr; font-size:.95rem }
+dl>div:nth-child(even) { background:#15254208 }
+dl>div:last-child { border:0 }
+#order { background:var(--ink); color:white; padding:32px 5% }
+#order .order-intro p,#order .recap del { color:#f1f2f6 }
+#order .recap img { background:white }
+#order form { background:var(--paper); color:var(--ink); padding:clamp(16px,4vw,32px); border-radius:18px; gap:14px; box-shadow:0 12px 22px #0001 }
+#order small { margin-top:5px }
+.questions { max-width:780px; padding:40px 5%; margin:auto }
+.questions h2 { margin-bottom:20px }
+.questions details { border-bottom:1px solid var(--line) }
+.questions summary { display:flex; gap:12px; justify-content:space-between; align-items:center; padding:16px 0; font-weight:680; cursor:pointer; list-style:none }
+.questions summary::-webkit-details-marker { display:none }
+.questions summary:after { content:"+"; font-size:1.25rem; width:28px; background:var(--tint); border-radius:50%; text-align:center; flex:none }
+.questions details[open] summary:after { content:"−" }
+.questions p { padding-bottom:20px }
+.questions a { display:inline-block; margin-top:24px; color:var(--ink); font-weight:bold }
+main:has(.questions) .copyright { padding-bottom:110px }
+#dock { padding-bottom:calc(14px + env(safe-area-inset-bottom)) }
+#dock strong { font-size:1.18rem }
+#dock svg { width:20px }
+@media(max-width:859px) {
+  .story .visual { padding:18px 16px 0 }
+  .story .visual>img,.story .visual>video { border-radius:16px }
+  .story .copy { padding-block:22px 34px }
+  .gallery:has(.thumbs button:nth-child(2)):not(:has(button:nth-child(6))) .thumbs { position:absolute; right:2%; top:50%; transform:translateY(-50%); flex-direction:column; background:transparent; padding:3px; gap:7px }
+  .gallery:not(:has(button:nth-child(6))) .thumbs button { width:clamp(42px,12vw,56px); box-shadow:0 2px 9px #0003 }
+  .gallery:has(.thumbs button:not(:first-child)[aria-pressed=true]):not(:has(button:nth-child(6))) [data-main] { padding-right:18% }
+  .gallery [data-main] { aspect-ratio:1; object-fit:contain }
+  .shop-bar nav a:last-child { display:none }
+  #hero h1:has(em) { font-size:clamp(1.1rem,6.15vw,1.92rem) }
+  .gallery:has(.thumbs button:nth-child(6)) .thumbs { overflow-x:auto }
+}
+@media(max-width:859px) and (max-height:780px) {
+  .headline { padding-block:11px }
+  .facts { padding-block:10px }
+  .purchase { margin-top:10px; padding-block:9px 14px; gap:6px }
+}
+@media(min-width:860px) {
+  #hero.split { grid-template-columns:1fr 1fr; grid-template-rows:auto auto; padding:30px; align-items:center; column-gap:4%; text-align:left }
+  #hero .gallery { grid-row:1/3; padding:0; overflow:hidden; border-radius:20px; background:transparent }
+  #hero [data-main] { border-radius:18px }
+  #hero .thumbs { padding:14px 0 0; gap:14px }
+  #hero .thumbs button { width:68px }
+  #hero .headline { align-self:end; padding:0 0 16px }
+  #hero h1 { font-size:clamp(2.25rem,3.75vw,3.45rem); line-height:1.03 }
+  #hero .label { justify-content:start; margin-bottom:12px; font-size:.8rem }
+  .headline .label:after { display:none }
+  #hero .offer { align-self:start; gap:20px }
+  #hero .lead { padding:0 }
+  .facts { order:0; border-radius:14px; text-align:center; padding-block:20px }
+  .purchase { margin:0; padding:20px 24px 26px; text-align:center }
+  .compact { padding:40px; display:grid; justify-content:center }
+  #hero.compact .label { justify-content:center }
+  .story .visual>img,.story .visual>video { border-radius:20px }
+  .story .copy { padding:clamp(26px,4vw,54px) }
+  #order { padding-block:56px; align-items:center }
+  #order .recap { margin-top:32px }
+  #order .recap img { max-width:150px; width:36% }
+  #order h3 { font-size:1.4rem }
+  #order .price strong { font-size:1.7rem }
+}
+#story-0 { background:var(--paper) }
+#story-0 .visual { position:relative; padding:0; margin:20px 5%; background:white; border:1px solid var(--line); border-radius:18px; overflow:hidden }
+#story-0 .visual img { width:84%; margin:auto }
+#story-0 .visual svg { position:absolute; width:100%; height:100%; inset:0; pointer-events:none }
+#story-0 .visual text { fill:var(--ink); font:bold 24px system-ui,sans-serif }
+#story-0 .copy { padding-top:6px }
+#story-1 { background:var(--tint) }
+#story-2 { background:white }
+#story-3 { background:var(--tint) }
+#story-4 { background:var(--paper) }
+#story-4 .copy { text-align:center }
+#story-4 dl { text-align:left }
+#story-4 .button { margin-inline:auto }
+@media(min-width:860px){ #story-0 .copy {padding-top:40px} }
 </style>
 <noscript><style>img[data-later] { display:none } main noscript { display:contents }</style></noscript>
 </head>
@@ -234,14 +365,25 @@ small { color:var(--muted); text-align:center }
     <rect x="784" y="38" width="22" height="59" rx="7"/>
     <rect x="765" y="57" width="59" height="21" rx="7"/>
   </g>
-</svg></div>
+</svg><nav aria-label="Про товар"><a href="#story-0">Розміри</a><a href="#story-4">Характеристики</a><a href="#order">Замовити стелаж</a></nav></div>
 <header id="hero" class="split">
+<div class="headline"><span class="label">Для гаража, комори й балкона</span><h1>Металевий стелаж <em>Gordon</em></h1></div>
 <div class="gallery" data-gallery data-sizes="(min-width: 1120px) 536px, (min-width: 860px) calc(50vw - 24px), (min-width: 490px) 490px, 100vw"><img data-main fetchpriority="high" width="640" height="640" src="media/dd4f41f0822c73d3.webp" srcset="media/394c88a28dd5ae04.webp 480w, media/dd4f41f0822c73d3.webp 640w" sizes="(min-width: 1120px) 536px, (min-width: 860px) calc(50vw - 24px), (min-width: 490px) 490px, 100vw" alt="Стелаж з інструментами в гаражі"><div class="thumbs"><button type="button" data-src="media/dd4f41f0822c73d3.webp" data-alt="Стелаж з інструментами в гаражі" data-set="media/394c88a28dd5ae04.webp 480w, media/dd4f41f0822c73d3.webp 640w" data-width="640" data-height="640" aria-label="Стелаж з інструментами в гаражі" aria-pressed="true"><img loading="lazy" decoding="async" fetchpriority="low" width="128" height="128" src="media/ed6641c789cdd174.webp" alt=""></button><button type="button" data-src="media/39669c02602f2cfd.webp" data-alt="Стелаж Gordon без речей" data-set="" data-width="600" data-height="600" aria-label="Стелаж Gordon без речей" aria-pressed="false"><img loading="lazy" decoding="async" fetchpriority="low" width="128" height="128" src="media/afd05ca7a7b5ed7f.webp" alt=""></button><button type="button" data-src="media/fe9c49f14c9b8e65.webp" data-alt="Навантаження на кожну полицю" data-set="media/34cb6e3ee3b8ea9f.webp 480w, media/fe9c49f14c9b8e65.webp 640w" data-width="640" data-height="640" aria-label="Навантаження на кожну полицю" aria-pressed="false"><img loading="lazy" decoding="async" fetchpriority="low" width="128" height="128" src="media/2c33bcb4fb627d32.webp" alt=""></button><button type="button" data-src="media/2b81f1d2cd7fa280.webp" data-alt="Стелаж в офісі" data-set="media/83429379a7474c34.webp 480w, media/2b81f1d2cd7fa280.webp 640w" data-width="640" data-height="737" aria-label="Стелаж в офісі" aria-pressed="false"><img loading="lazy" decoding="async" fetchpriority="low" width="128" height="147" src="media/a8ec95df3dd2bf46.webp" alt=""></button></div></div>
-<div class="copy"><span class="label">Стелажі для дому та гаража</span><h1>Металевий стелаж Gordon</h1><p class="lead">6 полиць по 175 кг • 200 × 90 × 40 см</p><div class="price"><strong>1 390 ₴</strong></div><a class="button" href="#order">Замовити стелаж<span aria-hidden="true">↓</span></a></div>
+<div class="offer"><div class="facts"><div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7 12 2l10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5"/></svg><strong>6 полиць</strong><span>висота 2 м</span></div><div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 8h14l3 13H2L5 8z M9 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg><strong>до 175 кг</strong><span>на полицю</span></div><div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 16 16 3l5 5L8 21z M13 6l3 3 M10 9l2 2 M7 12l3 3"/></svg><strong>90 × 40 см</strong><span>основа</span></div></div><div class="purchase"><div class="amounts"><div class="price"><strong>1 390 ₴</strong></div><span data-economy></span></div><a class="button" href="#order">Замовити стелаж<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 3h3l3 13h11l3-9H6M11 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0M19 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg></a></div></div>
 </header>
-<section class="story split"><div class="visual"><img loading="lazy" fetchpriority="low" decoding="async" alt="Стелаж на заскленому балконі" width="640" height="737" data-later="media/15bd46a63d4e98a8.webp" data-set="media/bfeb335e4fe8f11c.webp 480w, media/15bd46a63d4e98a8.webp 640w" sizes="(min-width: 1120px) 536px, (min-width: 860px) calc(50vw - 24px), (min-width: 490px) 490px, 100vw" style="--ratio:640/737"><noscript><img loading="lazy" fetchpriority="low" decoding="async" alt="Стелаж на заскленому балконі" width="640" height="737" src="media/15bd46a63d4e98a8.webp" srcset="media/bfeb335e4fe8f11c.webp 480w, media/15bd46a63d4e98a8.webp 640w" sizes="(min-width: 1120px) 536px, (min-width: 860px) calc(50vw - 24px), (min-width: 490px) 490px, 100vw"></noscript></div><div class="copy"><span class="label">Розміри</span><h2>Чи поміститься біля стіни?</h2><p>Відміряйте 90 см уздовж стіни та 40 см від неї. Висота стелажа — 2 м. Якщо плануєте ставити коробки на верхню полицю, врахуйте й їхню висоту.</p></div></section>
-<section class="story split"><div class="visual"><img loading="lazy" fetchpriority="low" decoding="async" alt="Перфорована сталева стійка та край полиці" width="640" height="640" data-later="media/a4ef3cf687e7f141.webp" data-set="media/367f7b7eabe3a74b.webp 480w, media/a4ef3cf687e7f141.webp 640w" sizes="(min-width: 1120px) 536px, (min-width: 860px) calc(50vw - 24px), (min-width: 490px) 490px, 100vw" style="--ratio:640/640"><noscript><img loading="lazy" fetchpriority="low" decoding="async" alt="Перфорована сталева стійка та край полиці" width="640" height="640" src="media/a4ef3cf687e7f141.webp" srcset="media/367f7b7eabe3a74b.webp 480w, media/a4ef3cf687e7f141.webp 640w" sizes="(min-width: 1120px) 536px, (min-width: 860px) calc(50vw - 24px), (min-width: 490px) 490px, 100vw"></noscript></div><div class="copy"><span class="label">Конструкція</span><h2>Сталевий каркас і полиці з МДФ</h2><p>Товщина сталевого профілю — 0,5 мм, плити МДФ — 3,3 мм. Розбірну конструкцію зручно перевозити. Вага в упаковці — 12,7 кг.</p></div></section>
-<section class="story split"><div class="visual"><img loading="lazy" fetchpriority="low" decoding="async" alt="Шість полиць по 175 кг" width="640" height="640" data-later="media/fe9c49f14c9b8e65.webp" data-set="media/34cb6e3ee3b8ea9f.webp 480w, media/fe9c49f14c9b8e65.webp 640w" sizes="(min-width: 1120px) 536px, (min-width: 860px) calc(50vw - 24px), (min-width: 490px) 490px, 100vw" style="--ratio:640/640"><noscript><img loading="lazy" fetchpriority="low" decoding="async" alt="Шість полиць по 175 кг" width="640" height="640" src="media/fe9c49f14c9b8e65.webp" srcset="media/34cb6e3ee3b8ea9f.webp 480w, media/fe9c49f14c9b8e65.webp 640w" sizes="(min-width: 1120px) 536px, (min-width: 860px) calc(50vw - 24px), (min-width: 490px) 490px, 100vw"></noscript></div><div class="copy"><span class="label">Навантаження</span><h2>До 175 кг на кожну полицю</h2><p>Розподіляйте вагу рівномірно по поверхні полиці. Загальне навантаження на всі шість рівнів — до 1 050 кг. Важкі ящики поставте внизу, а інструменти, якими користуєтеся щодня, тримайте на рівні рук.</p></div></section>
+<section id="story-0" class="story split"><div class="visual"><img loading="lazy" fetchpriority="low" decoding="async" alt="Стелаж заввишки 200 см, завширшки 90 см і завглибшки 40 см" width="600" height="600" data-later="media/39669c02602f2cfd.webp" style="--ratio:600/600"><noscript><img loading="lazy" fetchpriority="low" decoding="async" alt="Стелаж заввишки 200 см, завширшки 90 см і завглибшки 40 см" width="600" height="600" src="media/39669c02602f2cfd.webp"></noscript><svg viewBox="0 0 600 504" aria-hidden="true">
+<g stroke="#283c57" fill="none" stroke-width="2.5">
+<path d="M108 14v444M98 14h20M98 458h20M180 478h230M180 470v16M410 470v16M440 447l54-39M435 440l10 14M489 401l10 14"/>
+<path stroke-dasharray="4 5" stroke="#7a8796" d="M120 14h90M120 458h50M180 440v28M410 438v30M426 433l10 8M419 401l66 6"/>
+</g><g text-anchor="middle">
+<g transform="translate(108,236) rotate(-90)"><rect x="-58" y="-22" width="116" height="44" rx="9" fill="#ffda64"/><text y="8">200 см</text></g>
+<g transform="translate(295,478)"><rect x="-52" y="-20" width="104" height="40" rx="8" fill="#ffda64"/><text y="8">90 см</text></g>
+<g transform="translate(496,458) rotate(-35)"><rect x="-48" y="-19" width="96" height="38" rx="8" fill="#ffda64"/><text y="8">40 см</text></g>
+</g></svg></div><div class="copy"><span class="label">Розміри</span><h2>Чи поміститься біля стіни?</h2><p>Відміряйте 90 см уздовж стіни та 40 см від неї. Стелаж заввишки 2 м. Залиште над ним місце, якщо на верхній полиці стоятимуть коробки.</p></div></section>
+<section id="story-1" class="story split"><div class="visual"><img loading="lazy" fetchpriority="low" decoding="async" alt="Стелаж на заскленому балконі" width="640" height="737" data-later="media/15bd46a63d4e98a8.webp" data-set="media/bfeb335e4fe8f11c.webp 480w, media/15bd46a63d4e98a8.webp 640w" sizes="(min-width: 1120px) 536px, (min-width: 860px) calc(50vw - 24px), (min-width: 490px) 490px, 100vw" style="--ratio:640/737"><noscript><img loading="lazy" fetchpriority="low" decoding="async" alt="Стелаж на заскленому балконі" width="640" height="737" src="media/15bd46a63d4e98a8.webp" srcset="media/bfeb335e4fe8f11c.webp 480w, media/15bd46a63d4e98a8.webp 640w" sizes="(min-width: 1120px) 536px, (min-width: 860px) calc(50vw - 24px), (min-width: 490px) 490px, 100vw"></noscript></div><div class="copy"><span class="label">Балкон і комора</span><h2>Шість полиць на 0,36 м² підлоги</h2><p>Коробки, що стояли одна на одній, можна розкласти по рівнях. Щоб дістати потрібну, більше не доведеться розбирати всю стопку.</p></div></section>
+<section id="story-2" class="story split"><div class="visual"><img loading="lazy" fetchpriority="low" decoding="async" alt="Перфорована сталева стійка й край полиці" width="640" height="640" data-later="media/a4ef3cf687e7f141.webp" data-set="media/367f7b7eabe3a74b.webp 480w, media/a4ef3cf687e7f141.webp 640w" sizes="(min-width: 1120px) 536px, (min-width: 860px) calc(50vw - 24px), (min-width: 490px) 490px, 100vw" style="--ratio:640/640"><noscript><img loading="lazy" fetchpriority="low" decoding="async" alt="Перфорована сталева стійка й край полиці" width="640" height="640" src="media/a4ef3cf687e7f141.webp" srcset="media/367f7b7eabe3a74b.webp 480w, media/a4ef3cf687e7f141.webp 640w" sizes="(min-width: 1120px) 536px, (min-width: 860px) calc(50vw - 24px), (min-width: 490px) 490px, 100vw"></noscript></div><div class="copy"><span class="label">Конструкція</span><h2>Сталевий каркас і полиці з МДФ</h2><div class="feature"><div><h3>Сталеві стійки</h3><p>Товщина металевого профілю — 0,5 мм.</p></div></div><div class="feature"><div><h3>Полиці з МДФ</h3><p>Товщина кожної плити — 3,3 мм.</p></div></div><div class="feature"><div><h3>Розбірна конструкція</h3><p>Для переїзду стелаж можна розібрати.</p></div></div></div></section>
+<section id="story-3" class="story split"><div class="visual"><img loading="lazy" fetchpriority="low" decoding="async" alt="Навантаження на шість полиць" width="640" height="640" data-later="media/fe9c49f14c9b8e65.webp" data-set="media/34cb6e3ee3b8ea9f.webp 480w, media/fe9c49f14c9b8e65.webp 640w" sizes="(min-width: 1120px) 536px, (min-width: 860px) calc(50vw - 24px), (min-width: 490px) 490px, 100vw" style="--ratio:640/640"><noscript><img loading="lazy" fetchpriority="low" decoding="async" alt="Навантаження на шість полиць" width="640" height="640" src="media/fe9c49f14c9b8e65.webp" srcset="media/34cb6e3ee3b8ea9f.webp 480w, media/fe9c49f14c9b8e65.webp 640w" sizes="(min-width: 1120px) 536px, (min-width: 860px) calc(50vw - 24px), (min-width: 490px) 490px, 100vw"></noscript></div><div class="copy"><span class="label">Гараж і майстерня</span><h2>До 175 кг на кожну полицю</h2><p>Розподіляйте вагу рівномірно по поверхні полиці. Важкі ящики поставте внизу, а інструменти, якими користуєтесь щодня, тримайте на рівні рук.</p></div></section>
+<section id="story-4" class="story"><div class="copy"><h2>Характеристики Gordon</h2><dl><div><dt>Висота</dt><dd>200 см</dd></div><div><dt>Ширина</dt><dd>90 см</dd></div><div><dt>Глибина</dt><dd>40 см</dd></div><div><dt>Кількість полиць</dt><dd>6</dd></div><div><dt>На одну полицю</dt><dd>до 175 кг</dd></div><div><dt>На всі полиці</dt><dd>до 1 050 кг</dd></div><div><dt>Профіль</dt><dd>сталь, 0,5 мм</dd></div><div><dt>Полиці</dt><dd>МДФ, 3,3 мм</dd></div><div><dt>Вага в упаковці</dt><dd>12,7 кг</dd></div></dl><a class="button" href="#order">Замовити стелаж<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 3h3l3 13h11l3-9H6M11 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0M19 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg></a></div></section>
 <section id="order" class="split" aria-labelledby="order-title">
 <div class="order-intro">
 <h2 id="order-title">Ваше замовлення</h2>
@@ -271,6 +413,7 @@ small { color:var(--muted); text-align:center }
 <section class="confirmation" id="confirmation" aria-live="polite" tabindex="-1" hidden></section>
 </form>
 </section>
+<section class="questions"><h2>Часті запитання</h2><details><summary>Скільки місця потрібно для стелажа?</summary><p>Основа займає 90 × 40 см. Перевірте, чи вистачить місця перед стелажем, щоб виймати коробки.</p></details><details><summary>Що означає навантаження до 175 кг?</summary><p>Це показник для однієї полиці за рівномірного розподілу ваги. До 1 050 кг — сума для шести полиць.</p></details><details><summary>Чи можна розібрати стелаж для перевезення?</summary><p>Так, конструкція розбірна. Вага в упаковці — 12,7 кг.</p></details><details><summary>Як замовити кілька стелажів?</summary><p>У формі змініть кількість кнопкою «+» або впишіть потрібне число. Загальна сума оновиться автоматично.</p></details><a href="#order">До замовлення ↑</a></section>
 <nav class="legal-links" aria-label="Політика магазину"><a href="https://2.silversm.website/privacy-policy.html">Політика конфіденційності</a><a href="https://2.silversm.website/user-agreement.html">Угода користувача</a></nav>
 <footer class="shop-bar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 224" width="880" height="224" role="img" aria-label="Дім плюс+">
   <title>Дім плюс+</title>
@@ -292,7 +435,7 @@ small { color:var(--muted); text-align:center }
 </svg><a href="#top">Нагору ↑</a></footer>
 <div class="copyright">© <span data-copyright-year>2026</span> Дім плюс+. Усі права захищені.</div>
 </main>
-<aside id="dock" hidden><strong>1 390 ₴</strong><a class="button" href="#order">Замовити стелаж<span aria-hidden="true">↓</span></a></aside>
+<aside id="dock" hidden><strong>1 390 ₴</strong><a class="button" href="#order">Замовити стелаж<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 3h3l3 13h11l3-9H6M11 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0M19 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg></a></aside>
 <script>(() => {
   "use strict";
 
@@ -639,6 +782,23 @@ small { color:var(--muted); text-align:center }
     for (const gallery of document.querySelectorAll("[data-gallery]")) {
       const main = gallery.querySelector("img[data-main]");
       const choices = gallery.querySelectorAll("button[data-src]");
+      if (choices.length > 1) {
+        let start;
+        main.addEventListener("touchstart", e => {
+          start = e.touches.length === 1 ? e.touches[0] : null;
+        }, { passive: true });
+        main.addEventListener("touchend", e => {
+          if (!start) return;
+          const dx = e.changedTouches[0].clientX - start.clientX;
+          const dy = e.changedTouches[0].clientY - start.clientY;
+          start = null;
+          if (Math.abs(dx) < 45 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
+          const current = [...choices].findIndex(b => b.getAttribute("aria-pressed") === "true");
+          const next = choices[(current + (dx < 0 ? 1 : -1) + choices.length) % choices.length];
+          next.click();
+          next.scrollIntoView({ block: "nearest", inline: "nearest" });
+        }, { passive: true });
+      }
       for (const button of choices) {
         button.addEventListener("click", () => {
           main.width = Number(button.dataset.width);
@@ -665,7 +825,7 @@ small { color:var(--muted); text-align:center }
       const order = document.getElementById("order");
       const positionDock = () => {
         dock.hidden = hero.getBoundingClientRect().bottom > 0
-          || order.getBoundingClientRect().top < window.innerHeight;
+          || (order.getBoundingClientRect().top < window.innerHeight && order.getBoundingClientRect().bottom > 0);
       };
       window.addEventListener("scroll", positionDock, { passive: true });
       window.addEventListener("resize", positionDock);

@@ -43,6 +43,7 @@ test('Ціни Render у пропозиції, формі та заявці', { 
     { ...env, PRODUCT_PRICE: '1190', PRODUCT_OLD_PRICE: '1690' });
   const html = (await (await get('/')).text()).replace(/\s/g, '');
   assert.equal(html.split('<strong>1190₴</strong><del>1690₴</del>').length - 1, 2);
+  assert.ok(html.includes('<spandata-economy>Вигода500₴</span>'));
   assert.match(html, /data-price="1190"data-pair/);
   assert.match(html, /id="total">1190₴/);
   if (html.includes('id="dock"')) assert.match(html, /id="dock"hidden><strong>1190₴/);
@@ -56,7 +57,7 @@ test('Стара ціна з конфігурації та вимкнення а
     const html = (await (await get('/index.html')).text()).replace(/\s/g, '');
     assert.match(html, /data-price="2499"/);
     assert.equal(html.includes('<del>3000₴</del>'), value === '');
-    if (value) assert.doesNotMatch(html, /<del>/);
+    if (value) assert.doesNotMatch(html, /<del>|data-economy>Вигода/);
   }
 });
 
